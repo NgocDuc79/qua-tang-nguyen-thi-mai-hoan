@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Sinh Nhật 12/12 - Chị Nguyễn Thị Mai Hoan</title>
+  <meta name="description" content="Món quà tinh thần 6 Trang Lộc chúc mừng sinh nhật ngày 12/12 gửi tặng Chị Nguyễn Thị Mai Hoan từ Bùi Ngọc Đức." />
+  <meta property="og:title" content="Chúc Mừng Sinh Nhật 12/12 - Chị Nguyễn Thị Mai Hoan" />
+  <meta property="og:description" content="Thiệp web quà tặng 6 Trang Lộc Đại Cát Đại Lợi — Thân khỏe • Tâm an • Trí sáng. Kính tặng Chị Nguyễn Thị Mai Hoan." />
+  <meta property="og:image" content="assets/images/local_04.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%239E1B32' stroke='%23DFB14B' stroke-width='4'/%3E%3Ctext x='32' y='39' font-family='Georgia,serif' font-size='20' font-weight='bold' fill='%23FFF9EB' text-anchor='middle'%3E12/12%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hiệu ứng cánh hoa rơi & kim tuyến cát tường -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Nhạc nền: Nothing's Gonna Change My Love for You -->
+  <audio id="bg-music" src="assets/audio/bg-music.mp3" preload="auto" loop></audio>
+
+  <!-- THIỆP MỞ ĐẦU (Welcome Overlay) -->
+  <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-heading">
+    <div class="welcome-card">
+      <div class="welcome-seal" aria-hidden="true">
+        <span>12/12</span>
+        <small>Đại Cát</small>
+      </div>
+      <div class="welcome-kicker">✦ Món Quà Tinh Thần 6 Trang Lộc ✦</div>
+      <h1 class="welcome-title" id="welcome-heading">Chúc Mừng Sinh Nhật 12/12</h1>
+      <p class="welcome-recipient">Chị Nguyễn Thị Mai Hoan</p>
+      <p class="welcome-desc">
+        Gửi trọn tâm tình ấm áp trong ngày nắng đẹp tháng Mười Hai, cùng giai điệu êm dịu
+        <em>“Nothing’s Gonna Change My Love for You”</em> và những khoảnh khắc rạng ngời nhất của Chị.
+      </p>
+      <button type="button" class="btn-open-gift" id="btn-open-gift">
+        <span>🎁</span>
+        <span>Chạm Để Mở Món Quà Sinh Nhật 12/12</span>
+      </button>
+      <p class="welcome-sender">Trân trọng gửi tặng từ <strong>Bùi Ngọc Đức</strong></p>
+    </div>
+  </div>
+
+  <!-- THANH ĐIỀU HƯỚNG 6 TRANG LỘC & CHỈNH CỠ CHỮ A-/A/A+/A++ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="loc-nav" aria-label="Điều hướng 6 Trang Lộc">
+        <a class="loc-link active" href="#trang-1">Lộc 1 • Chân dung</a>
+        <a class="loc-link" href="#trang-2">Lộc 2 • Hành trình</a>
+        <a class="loc-link" href="#trang-3">Lộc 3 • Sở thích</a>
+        <a class="loc-link" href="#trang-4">Lộc 4 • Khoảnh khắc</a>
+        <a class="loc-link" href="#trang-5">Lộc 5 • Lời chúc</a>
+        <a class="loc-link" href="#trang-6">Lộc 6 • Kết nối</a>
+      </nav>
+      <div class="font-controls" role="group" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="font-btn" data-size="sm" title="Chữ vừa nhỏ">A-</button>
+        <button type="button" class="font-btn active" data-size="md" title="Chữ chuẩn">A</button>
+        <button type="button" class="font-btn" data-size="lg" title="Chữ to">A+</button>
+        <button type="button" class="font-btn" data-size="xl" title="Chữ rất to">A++</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nút Bật/Tắt nhạc góc màn hình -->
+  <button type="button" class="music-fab is-muted" id="music-toggle" aria-pressed="false" title="Bật hoặc tắt nhạc nền">
+    <span id="music-icon">♪</span>
+    <span id="music-label">Bật nhạc</span>
+  </button>
+
+  <!-- NỘI DUNG CHÍNH: CHUẨN 6 TRANG LỘC (ĐẠI CÁT ĐẠI LỢI) -->
+  <main class="main-wrap">
+
+    <!-- =====================================================
+         TRANG 1: CHÀO ĐÓN & CHÂN DUNG TỎA SÁNG
+         ===================================================== -->
+    <section class="trang-loc hero-loc" id="trang-1" data-loc="1">
+      <div class="hero-grid">
+        <div class="portrait-stage">
+          <div class="portrait-frame" data-lightbox data-caption="Ảnh đại diện trang trọng — Vẻ đẹp đằm thắm, viên mãn và hạnh phúc rạng ngời của Chị Nguyễn Thị Mai Hoan.">
+            <img src="assets/images/avatar.jpg" alt="Ảnh đại diện Chị Nguyễn Thị Mai Hoan" width="642" height="960" />
+          </div>
+          <div class="portrait-pill">✨ Sinh Nhật Rạng Ngời • 12/12 ✨</div>
+        </div>
+
+        <div class="hero-content">
+          <span class="loc-badge">✦ Trang Lộc 01 / 06 • Khai Phúc Tỏa Sáng ✦</span>
+          <h2 class="hero-main-title">Chúc Mừng Sinh Nhật 12/12 - Chị Nguyễn Thị Mai Hoan</h2>
+          <p class="hero-lead">
+            Giữa tiết trời tháng Mười Hai dịu ngọt, ngày <strong>12/12</strong> luôn là một dấu mốc thật đẹp — ngày tôn vinh người phụ nữ hiền hậu, thanh lịch, giàu lòng nhân ái và luôn thắp lên ngọn lửa ấm áp cho gia đình, đồng nghiệp cùng bao thế hệ học trò.
+          </p>
+          <p class="hero-lead" style="margin-bottom: 0;">
+            Món quà nhỏ gồm <strong>6 Trang Lộc Đại Cát Đại Lợi</strong> này được kết tinh từ những hình ảnh và dấu ấn yêu thương nhất của Chị, như lời chúc phúc viên mãn gửi đến Chị trong tuổi mới an vui.
+          </p>
+
+          <div class="hero-highlights">
+            <div class="highlight-chip">
+              <strong>12 / 12</strong>
+              <span>Ngày sinh Cát Tường</span>
+            </div>
+            <div class="highlight-chip">
+              <strong>HNUE</strong>
+              <span>Cốt cách Sư phạm</span>
+            </div>
+            <div class="highlight-chip">
+              <strong>Vĩnh Yên</strong>
+              <span>Tổ ấm Bình Yên</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TRANG 2: DẤU ẤN & HÀNH TRÌNH SỐNG
+         ===================================================== -->
+    <section class="trang-loc" id="trang-2" data-loc="2">
+      <div class="loc-header">
+        <span class="loc-badge">✦ Trang Lộc 02 / 06 • Đức Dày Phúc Bền ✦</span>
+        <h2 class="loc-title">Dấu Ấn &amp; Hành Trình Sống</h2>
+        <p class="loc-subtitle">
+          Một hành trình được dệt nên bởi tri thức sư phạm chuẩn mực, sự tận tụy trong công việc và trái tim trọn vẹn yêu thương dành cho gia đình.
+        </p>
+      </div>
+
+      <div class="journey-layout">
+        <div class="timeline-list">
+          <article class="timeline-item">
+            <span class="timeline-tag">Giảng đường &amp; Sự nghiệp Giáo dục</span>
+            <h3>Cốt cách Nhà giáo từ Đại học Sư phạm Hà Nội</h3>
+            <p>
+              Trưởng thành từ mái trường <strong>Đại học Sư phạm Hà Nội (HNUE) — Khoa Giáo dục Tiểu học</strong> với phương châm <em>“Chuẩn mực – Sáng tạo – Tiên phong”</em>, Chị luôn giữ trọn vẻ đẹp điềm đạm, tận tâm và lòng yêu nghề sâu sắc trên mảnh đất Vĩnh Yên thân thương.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-tag">Tổ ấm Viên mãn từ 15/11/1999</span>
+            <h3>Điểm tựa Dịu dàng của Tổ ấm Hạnh phúc</h3>
+            <p>
+              Đồng hành bền chặt cùng anh <strong>Bùi Việt</strong> qua hơn một phần tư thế kỷ, Chị đã vun đắp nên một mái ấm ngập tràn tiếng cười. Niềm tự hào lớn nhất của anh chị là những cô con gái ngoan hiền, hiếu thảo, vững bước trưởng thành từ giảng đường Đại học Kinh tế Quốc dân (NEU), bậc Cao học đến cô con gái út giàu tình cảm.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-tag">Nét đẹp Tính cách &amp; Nghĩa tình</span>
+            <h3>Hiếu kính Ông Bà — Gắn kết Đại gia đình</h3>
+            <p>
+              Trên trang cá nhân của Chị, mỗi dòng chia sẻ đều toát lên sự trân trọng dành cho Bà Nội, tình cảm gắn bó với anh chị em nội ngoại và lời chúc tốt lành gửi tới mọi người xung quanh. Ở đâu có sự hiện diện của Chị, ở đó có sự chu đáo và ấm êm.
+            </p>
+          </article>
+        </div>
+
+        <div class="journey-visuals">
+          <figure class="story-photo-card" data-lightbox data-caption="Ảnh bìa gia đình hạnh phúc — Tổ ấm yêu thương của Chị Mai Hoan, Anh Bùi Việt và ba cô con gái đáng yêu.">
+            <img src="assets/images/cover.jpg" alt="Tổ ấm hạnh phúc của Chị Nguyễn Thị Mai Hoan" loading="lazy" width="960" height="720" />
+            <figcaption>Tổ ấm viên mãn — Nguồn hạnh phúc ngọt ngào và bền vững theo năm tháng</figcaption>
+          </figure>
+
+          <figure class="story-photo-card" data-lightbox data-caption="Bó hoa baby tinh khôi và tấm thiệp vẽ tay của cô con gái út gửi tặng Mẹ Hoan với lời nhắn nhủ đầy yêu thương.">
+            <img src="assets/images/fb_04.jpg" alt="Hoa và thiệp con gái vẽ tặng Mẹ Mai Hoan" loading="lazy" width="535" height="590" />
+            <figcaption>“Cảm ơn Mẹ vì luôn ở bên và khích lệ con” — Quà tặng vô giá từ trái tim con trẻ</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TRANG 3: ĐAM MÊ & SỞ THÍCH
+         ===================================================== -->
+    <section class="trang-loc" id="trang-3" data-loc="3">
+      <div class="loc-header">
+        <span class="loc-badge">✦ Trang Lộc 03 / 06 • Năng Lượng An Vui ✦</span>
+        <h2 class="loc-title">Đam Mê &amp; Sở Thích</h2>
+        <p class="loc-subtitle">
+          Những niềm vui giản dị nhưng đầy thi vị giúp Chị luôn giữ trọn nét tươi trẻ, yêu đời và nguồn năng lượng tích cực mỗi ngày.
+        </p>
+      </div>
+
+      <div class="passion-grid">
+        <article class="passion-card">
+          <div class="passion-icon" aria-hidden="true">🌿</div>
+          <h3>Du ngoạn &amp; Hòa mình cùng Thiên nhiên</h3>
+          <p>
+            Chị yêu những chuyến đi mở rộng tầm mắt — khi thì bình yên ngắm mây núi bên hiên quán nhỏ sương mờ, lúc lại khoan thai dạo bước nơi hồ xanh núi biếc hay lưu dấu chân khám phá những miền văn hóa mới.
+          </p>
+        </article>
+
+        <article class="passion-card">
+          <div class="passion-icon" aria-hidden="true">🌸</div>
+          <h3>Sắc hoa Bốn mùa &amp; Tà Áo dài Việt</h3>
+          <p>
+            Từ bó cúc họa mi tinh khôi, cành hoa tím cài mái tóc đến không gian ngập tràn hoa hồng đỏ thắm, Chị luôn dành tình yêu đặc biệt cho hoa cỏ và tỏa sáng duyên dáng nhất trong tà áo dài truyền thống.
+          </p>
+        </article>
+
+        <article class="passion-card">
+          <div class="passion-icon" aria-hidden="true">🏃‍♀️</div>
+          <h3>Thể thao Năng động &amp; Lối sống Khỏe</h3>
+          <p>
+            Tinh thần rèn luyện thể chất dẻo dai, hăng hái hưởng ứng Ngày chạy Olympic vì sức khỏe toàn dân chính là bí quyết để Chị luôn giữ được nụ cười rạng rỡ và bước chân khỏe khoắn.
+          </p>
+        </article>
+
+        <article class="passion-card">
+          <div class="passion-icon" aria-hidden="true">🍵</div>
+          <h3>Trà chiều Ấm áp &amp; Tình Bạn hữu</h3>
+          <p>
+            Những buổi hội ngộ thân tình cùng chị em đồng nghiệp, bạn bè tại góc trà quen thuộc luôn ngập tràn tiếng cười, lan tỏa năng lượng lạc quan và yêu thương.
+          </p>
+        </article>
+      </div>
+
+      <div class="passion-banner">
+        <img src="assets/images/local_06.jpg" alt="Chị Nguyễn Thị Mai Hoan tại Ngày chạy Olympic vì sức khỏe toàn dân 2025" loading="lazy" width="1600" height="1200" data-lightbox data-caption="Tràn đầy sức sống tại Lễ phát động Ngày chạy Olympic vì sức khỏe toàn dân năm 2025." />
+        <p class="passion-quote">
+          <strong>Tinh thần sống đẹp mỗi ngày:</strong> Dù trên bục giảng, trong những chuyến đi xa hay trên đường chạy buổi sớm, Chị Nguyễn Thị Mai Hoan vẫn luôn truyền cảm hứng bởi sự nhiệt huyết, tự nhiên và nụ cười tươi tắn.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TRANG 4: NHỮNG KHOẢNH KHẮC ĐÁNG NHỚ (ALBUM 9 ẢNH)
+         ===================================================== -->
+    <section class="trang-loc" id="trang-4" data-loc="4">
+      <div class="loc-header">
+        <span class="loc-badge">✦ Trang Lộc 04 / 06 • Cửu Phúc Lưu Hương ✦</span>
+        <h2 class="loc-title">Những Khoảnh Khắc Đáng Nhớ</h2>
+        <p class="loc-subtitle">
+          9 khung hình kỷ niệm đẹp nhất kết hợp hài hòa giữa dấu ấn Facebook và bộ sưu tập ảnh quý — chạm vào từng bức ảnh để xem trọn vẹn độ sắc nét.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Ảnh 1 (Local) -->
+        <figure class="gallery-item" data-lightbox data-caption="Giữa trái tim kết từ hàng ngàn đóa hồng đỏ thắm — Nụ cười tỏa nắng và đôi tay thả tim đong đầy hạnh phúc.">
+          <div class="gallery-img-wrap">
+            <img src="assets/images/local_04.jpg" alt="Chị Mai Hoan trước bức tường trái tim hoa hồng đỏ" loading="lazy" width="1200" height="1600" />
+            <span class="zoom-hint">🔍 Phóng to</span>
+          </div>
+          <figcaption class="gallery-caption">
+            <strong>Trái Tim Hoa Hồng Rực Rỡ</strong>
+            Nụ cười rạng ngời và trái tim luôn đong đầy yêu thương giữa muôn sắc hoa.
+          </figcaption>
+        </figure>
+
+        <!-- Ảnh 2 (Local) -->
+        <figure class="gallery-item" data-lightbox data-caption="Duyên dáng trong tà áo dài đỏ trước biểu tượng Trường Đại học Sư phạm Hà Nội (HNUE): Chuẩn mực - Sáng tạo - Tiên phong.">
+          <div class="gallery-img-wrap">
+            <img src="assets/images/local_02.jpg" alt="Chị Mai Hoan tại Trường Đại học Sư phạm Hà Nội HNUE" loading="lazy" width="1200" height="1600" />
+            <span class="zoom-hint">🔍 Phóng to</span>
+          </div>
+          <figcaption class="gallery-caption">
+            <strong>Tự Hào Mái Trường HNUE</strong>
+            Tà áo dài đỏ thắm nơi cái nôi Sư phạm: Chuẩn mực – Sáng tạo – Tiên phong.
+          </figcaption>
+        </figure>
+
+        <!-- Ảnh 3 (Local) -->
+        <figure class="gallery-item" data-lightbox data-caption="Kỷ niệm 40 năm thành lập Khoa Giáo dục Tiểu học (1983 - 2023) — Tạ ơn ngày tái ngộ ấm áp nghĩa tình thầy trò, bè bạn.">
+          <div class="gallery-img-wrap">
+            <img src="assets/images/local_03.jpg" alt="Chị Mai Hoan tại Lễ kỷ niệm 40 năm Khoa Giáo dục Tiểu học" loading="lazy" width="960" height="720" />
+            <span class="zoom-hint">🔍 Phóng to</span>
+          </div>
+          <figcaption class="gallery-caption">
+            <strong>Tạ Ơn Ngày Tái Ngộ</strong>
+            Hội ngộ 40 năm Khoa Giáo dục Tiểu học — nơi lưu giữ thanh xuân và tâm huyết nghề giáo.
+          </figcaption>
+        </figure>
+
+        <!-- Ảnh 4 (Facebook) -->
+        <figure class="gallery-item" data-lightbox data-caption="Phong thái ung dung, khoáng đạt bên bia đá Cư Dung Điệp Thúy (Cư Dung Quan - Vạn Lý Trường Thành).">
+          <div class="gallery-img-wrap">
+            <img src="assets/images/fb_01.jpg" alt="Chị Mai Hoan du lịch tại Cư Dung Điệp Thúy" loading="lazy" width="720" height="960" />
+            <span class="zoom-hint">🔍 Phóng to</span>
+          </div>
+          <figcaption class="gallery-caption">
+            <strong>Dấu Chân Khám Phá Phương Xa</strong>
+            Phong thái tự tại, thanh lịch giữa khung cảnh hùng vĩ Cư Dung Điệp Thúy.
+          </figcaption>
+        </figure>
+
+        <!-- Ảnh 5 (Local) -->
+        <figure class="gallery-item" data-lightbox data-caption="Phút thư thái cài nhánh hoa tím dịu dàng bên quán nhỏ Coffee Sương Mờ giữa núi đồi xanh mát.">
+          <div class="gallery-img-wrap">
+            <img src="assets/images/local_01.jpg" alt="Chị Mai Hoan cài hoa tím bên Coffee Sương Mờ" loading="lazy" width="1600" height="1200" />
+            <span class="zoom-hint">🔍 Phóng to</span>
+          </div>
+          <figcaption class="gallery-caption">
+            <strong>Bình Yên Giữa Mây Ngàn</strong>
+            Nhánh hoa tím dịu dàng và nụ cười hiền bên hiên núi xanh trong lành.
+          </figcaption>
+        </figure>
+
+        <!-- Ảnh 6 (Facebook) -->
+        <figure class="gallery-item" data-lightbox data-caption="Trẻ trung, tràn đầy năng lượng tươi mới giữa khung cảnh hồ nước mênh mang và núi non trùng điệp.">
+          <div class="gallery-img-wrap">
+            <img src="assets/images/fb_02.jpg" alt="Chị Mai Hoan bên hồ bơi vô cực và núi xanh" loading="lazy" width="720" height="960" />
+            <span class="zoom-hint">🔍 Phóng to</span>
+          </div>
+          <figcaption class="gallery-caption">
+            <strong>Giữa Non Xanh Nước Biếc</strong>
+            Khoảnh khắc thư giãn khoáng đạt dưới bầu trời trong xanh nắng đẹp.
+          </figcaption>
+        </figure>
+
+        <!-- Ảnh 7 (Local) -->
+        <figure class="gallery-item" data-lightbox data-caption="Phong cách thanh lịch, quý phái bên chiếc xe cổ phủ ngập hoa cúc đa sắc màu.">
+          <div class="gallery-img-wrap">
+            <img src="assets/images/local_05.jpg" alt="Chị Mai Hoan bên chiếc xe cổ ngập tràn hoa tươi" loading="lazy" width="1200" height="1600" />
+            <span class="zoom-hint">🔍 Phóng to</span>
+          </div>
+          <figcaption class="gallery-caption">
+            <strong>Thanh Lịch Bên Xe Hoa Cổ</strong>
+            Gu thẩm mỹ tinh tế, hiện đại mà vẫn dịu dàng nét xuân tươi.
+          </figcaption>
+        </figure>
+
+        <!-- Ảnh 8 (Facebook) -->
+        <figure class="gallery-item" data-lightbox data-caption="Buổi sum họp rộn ràng tiếng cười cùng các chị em thân thiết tại không gian ấm cúng Vị Yên Tea & Coffee.">
+          <div class="gallery-img-wrap">
+            <img src="assets/images/fb_03.jpg" alt="Chị Mai Hoan hội ngộ cùng các chị em tại Vị Yên Tea and Coffee" loading="lazy" width="590" height="590" />
+            <span class="zoom-hint">🔍 Phóng to</span>
+          </div>
+          <figcaption class="gallery-caption">
+            <strong>Ấm Áp Tình Chị Em Bạn Hữu</strong>
+            Không gian Vị Yên thân thuộc — nơi sẻ chia niềm vui cùng những người bạn quý.
+          </figcaption>
+        </figure>
+
+        <!-- Ảnh 9 (Facebook) -->
+        <figure class="gallery-item" data-lightbox data-caption="Khoảnh khắc đại gia đình quây quần ấm cúng bên Bà Nội trong ngày mừng sinh nhật — Phúc đức vẹn tròn.">
+          <div class="gallery-img-wrap">
+            <img src="assets/images/fb_05.jpg" alt="Đại gia đình sum vầy mừng sinh nhật Bà Nội" loading="lazy" width="590" height="443" />
+            <span class="zoom-hint">🔍 Phóng to</span>
+          </div>
+          <figcaption class="gallery-caption">
+            <strong>Phúc Lộc Đại Gia Đình Đoàn Viên</strong>
+            Giây phút sum vầy đầm ấm bên Bà Nội và những người thân yêu nhất.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TRANG 5: LỜI CHÚC SINH NHẬT TRI ÂN TỪ BÙI NGỌC ĐỨC
+         ===================================================== -->
+    <section class="trang-loc" id="trang-5" data-loc="5">
+      <div class="loc-header">
+        <span class="loc-badge">✦ Trang Lộc 05 / 06 • Tâm Thư Chúc Phúc ✦</span>
+        <h2 class="loc-title">Lời Chúc Sinh Nhật Tri Ân</h2>
+        <p class="loc-subtitle">
+          Gửi trọn tấm lòng trân quý chúc Chị tuổi mới Thân Khỏe – Tâm An – Trí Sáng, vạn sự cát tường như ý.
+        </p>
+      </div>
+
+      <div class="letter-box">
+        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1.15rem;">
+          <img src="assets/images/local_07.jpg" alt="Chân dung Chị Nguyễn Thị Mai Hoan ôm bó cúc họa mi" loading="lazy" width="84" height="84" style="width:84px; height:84px; border-radius:50%; object-fit:cover; border:3px solid var(--gold); cursor:pointer;" data-lightbox data-caption="Chân dung rạng rỡ của Chị Nguyễn Thị Mai Hoan bên bó cúc họa mi tinh khôi." />
+          <div>
+            <p class="letter-greeting" style="margin:0;">Kính gửi Chị Nguyễn Thị Mai Hoan thân mến,</p>
+            <span style="font-size:0.88rem; color:var(--text-muted);">Mừng ngày sinh nhật ý nghĩa • 12 tháng 12</span>
+          </div>
+        </div>
+
+        <p class="letter-prose">
+          Nhân dịp sinh nhật ngày <strong>12/12</strong> của Chị, em xin gửi tới Chị lời chúc mừng nồng ấm và trân trọng nhất! Cảm ơn Chị vì đã luôn là hình mẫu của sự dịu dàng, chu toàn và nhân hậu — người giữ lửa yêu thương ấm áp trong gia đình và lan tỏa nguồn năng lượng thiện lành đến tất cả mọi người xung quanh.
+        </p>
+
+        <div class="poem-card">
+          <p class="poem-title">✦ Khúc Thơ Mừng Tuổi Mới 12/12 ✦</p>
+          <p class="poem-lines">
+            Mười hai tháng Chạp nắng vàng tươi,<br />
+            Mừng tuổi Mai Hoan rạng nét cười.<br />
+            Giảng đường gieo hạt mầm tri thức,<br />
+            Tổ ấm vun tròn phúc thảnh thơi.<br /><br />
+            Chúc Chị <strong>Thân khỏe</strong> xuân phơi phới,<br />
+            <strong>Tâm an</strong> hạnh phúc ngập muôn nơi.<br />
+            <strong>Trí sáng</strong> vững vàng đường phía trước,<br />
+            Gia đình viên mãn trọn niềm vui!
+          </p>
+        </div>
+
+        <div class="pillars-trio">
+          <div class="pillar-badge">
+            <strong>🌿 Thân Khỏe</strong>
+            <span>Dẻo dai, tươi trẻ, căng tràn nhựa sống mỗi sớm mai</span>
+          </div>
+          <div class="pillar-badge">
+            <strong>🪷 Tâm An</strong>
+            <span>Ung dung, tự tại, ngập tràn tiếng cười bên tổ ấm</span>
+          </div>
+          <div class="pillar-badge">
+            <strong>✨ Trí Sáng</strong>
+            <span>Tỏa sáng tâm huyết, vạn điều hanh thông và cát tường</span>
+          </div>
+        </div>
+
+        <p class="letter-prose" style="margin-bottom:0;">
+          Kính chúc Chị cùng anh Việt và các cháu luôn dồi dào sức khỏe, đón một mùa sinh nhật 12/12 thật đầm ấm, ngọt ngào và đáng nhớ!
+        </p>
+
+        <div class="letter-sign">
+          <p class="sign-role">Trân trọng gửi tặng Chị với tất cả yêu thương,</p>
+          <p class="sign-name">Bùi Ngọc Đức</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TRANG 6: KẾT NỐI FACEBOOK & LỜI HẸN
+         ===================================================== -->
+    <section class="trang-loc" id="trang-6" data-loc="6">
+      <div class="loc-header">
+        <span class="loc-badge">✦ Trang Lộc 06 / 06 • Viên Mãn Kết Nối ✦</span>
+        <h2 class="loc-title">Kết Nối Facebook &amp; Lời Hẹn</h2>
+        <p class="loc-subtitle">
+          Lưu giữ kỷ niệm đẹp hôm nay và hẹn nhau thêm thật nhiều mùa sinh nhật sum vầy, rạng rỡ phía trước.
+        </p>
+      </div>
+
+      <div class="connect-card">
+        <img class="connect-avatar-mini" src="assets/images/avatar.jpg" alt="Chị Nguyễn Thị Mai Hoan" loading="lazy" width="96" height="96" />
+        <h3 style="font-family:'Playfair Display',Georgia,serif; font-size:1.35rem; color:var(--text-heading); margin:0 0 0.4rem;">
+          Trang Cá Nhân Chị Nguyễn Thị Mai Hoan
+        </h3>
+        <p style="margin:0 0 0.5rem; color:var(--text-muted); font-size:0.94rem;">
+          Cùng gửi thêm những lời chúc tốt đẹp nhất tới Chị nhân ngày đặc biệt 12/12
+        </p>
+
+        <a class="btn-fb-connect" href="https://www.facebook.com/hoan.nguyenmai.7?locale=vi_VN" target="_blank" rel="noopener noreferrer">
+          <span>💙</span>
+          <span>Kết nối Facebook Chị Nguyễn Thị Mai Hoan</span>
+        </a>
+
+        <p class="promise-note">
+          Thời gian có thể trôi qua, nhưng tình thân gia đình và những kỷ niệm ấm áp sẽ luôn còn mãi. Hẹn Chị trong những dịp đoàn viên gần nhất với thật nhiều niềm vui và tiếng cười!
+        </p>
+
+        <footer class="sender-footer" aria-label="Thông tin người gửi quà">
+          <div class="sender-brand">🎁 Món quà thiết kế &amp; gửi tặng bởi: Bùi Ngọc Đức (Ngọc Đức)</div>
+          <div class="sender-contacts">
+            <a class="contact-pill" href="tel:0963434868">📞 Zalo / SĐT: 0963434868</a>
+            <a class="contact-pill" href="mailto:duc.dlvp@gmail.com">✉️ Email: duc.dlvp@gmail.com</a>
+            <a class="contact-pill" href="https://web.facebook.com/buingoc.duc.9?locale=vi_VN" target="_blank" rel="noopener noreferrer">🌐 Facebook: Bùi Ngọc Đức</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIGHTBOX XEM ẢNH PHÓNG TO -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Xem ảnh phóng to">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Đóng ảnh">×</button>
+    <button type="button" class="lb-prev" id="lb-prev" aria-label="Ảnh trước">‹</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightbox-img" src="assets/images/local_04.jpg" alt="Khoảnh khắc đáng nhớ" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+    <button type="button" class="lb-next" id="lb-next" aria-label="Ảnh tiếp theo">›</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

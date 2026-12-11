@@ -1,0 +1,5 @@
+# Kinh Nghiệm Thực Chiến — Dự Án Web Quà Tặng Sinh Nhật 12/12 (Chị Nguyễn Thị Mai Hoan)
+
+- **Tách luồng ảnh Avatar HD trên Facebook CDP:** Ảnh đại diện trong thẻ `<svg><image>` của Facebook mặc định bị giới hạn thumbnail `s200x200`; cần truy xuất liên kết `photo/?fbid=...` từ khung ảnh đại diện để tải bản gốc sắc nét (`642x960`+) về `assets/images/avatar.jpg` và loại bỏ triệt để link `scontent`.
+- **Chống lỗi Console 404 & Chặn Autoplay âm thanh:** Nhúng trực tiếp favicon dạng `data:image/svg+xml` kết hợp file MP3 nội bộ `assets/audio/bg-music.mp3` kích hoạt sau sự kiện chạm nút Thiệp Mở Đầu (kèm bộ tổng hợp giai điệu dự phòng Web Audio API) giúp đạt tuyệt đối `0` lỗi Console trên mọi trình duyệt di động.
+- **Bảo mật dữ liệu CDP & Tương thích màn hình di động 390x844:** Luôn đưa thư mục tạm `data/` và `scripts/` vào `.gitignore` để không bao giờ đẩy dữ liệu phiên trình duyệt lên kho GitHub Public; sử dụng biến tỷ lệ `--font-scale` trên thẻ `html` giúp thanh chỉnh cỡ chữ `A-/A/A+/A++` phóng to mượt mà không gây tràn lề ngang ở kích thước `390x844`.
