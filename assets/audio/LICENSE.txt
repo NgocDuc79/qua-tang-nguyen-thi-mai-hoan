@@ -1,0 +1,22 @@
+====================================================================
+THÔNG TIN BẢN QUYỀN ÂM NHẠC (AUDIO LICENSE DECLARATION)
+====================================================================
+Tên hiển thị: Happy Birthday to You (Piano Instrumental)
+Tên bản gốc : Happy Birthday (Piano)
+Nghệ sĩ     : SoulProdMusic
+Thể loại    : Classical Piano / Instrumental (Không lời)
+Tệp sử dụng : assets/audio/bg-music.mp3 (MP3 128kbps, 44.1kHz, Loudnorm -16 LUFS)
+
+Nguồn tải chính thức:
+https://pixabay.com/music/classical-piano-happy-birthday-piano-508359/
+
+Loại giấy phép (License):
+Pixabay Content License — Miễn phí bản quyền 100% (Royalty-Free / No Copyright).
+Cho phép sử dụng miễn phí cho mục đích cá nhân và thương mại, xuất bản trực tuyến
+trên website / GitHub Pages mà không bắt buộc ghi công.
+Chi tiết giấy phép: https://pixabay.com/service/license-summary/
+
+Tác phẩm gốc:
+Giai điệu "Happy Birthday to You" (Patty Hill & Mildred J. Hill, 1893) thuộc phạm vi
+Công cộng (Public Domain).
+====================================================================

@@ -32,7 +32,7 @@
     }
   } catch (_) {}
 
-  // 2. Audio System: Primary MP3 ("Nothing's Gonna Change My Love for You") + Web Audio API Fallback
+  // 2. Audio System: Primary MP3 ("Happy Birthday to You - Piano Instrumental") + Web Audio API Fallback
   const audioEl = document.getElementById("bg-music");
   const musicBtn = document.getElementById("music-toggle");
   const musicLabel = document.getElementById("music-label");
@@ -43,12 +43,12 @@
   let audioCtx = null;
   let fallbackTimer = null;
 
-  // Fallback Web Audio API gentle melody ("Nothing's Gonna Change My Love for You")
+  // Fallback Web Audio API gentle melody ("Happy Birthday to You" - Public Domain 3/4)
   const FALLBACK_NOTES = [
-    [659.25, 0.9], [587.33, 0.35], [523.25, 0.35], [587.33, 0.35],
-    [659.25, 0.9], [440.00, 0.4], [523.25, 0.4], [587.33, 0.9], [392.00, 1.3],
-    [523.25, 0.4], [587.33, 0.4], [659.25, 0.85], [587.33, 0.4], [523.25, 0.4],
-    [440.00, 0.85], [523.25, 0.6], [587.33, 0.7], [523.25, 1.5]
+    [392.00, 0.42], [392.00, 0.22], [440.00, 0.64], [392.00, 0.64], [523.25, 0.64], [493.88, 1.25],
+    [392.00, 0.42], [392.00, 0.22], [440.00, 0.64], [392.00, 0.64], [587.33, 0.64], [523.25, 1.25],
+    [392.00, 0.42], [392.00, 0.22], [783.99, 0.64], [659.25, 0.64], [523.25, 0.64], [493.88, 0.64], [440.00, 1.15],
+    [698.46, 0.42], [698.46, 0.22], [659.25, 0.64], [523.25, 0.64], [587.33, 0.64], [523.25, 1.50]
   ];
 
   function playWebAudioNote(freq, durSec, startTime) {
@@ -108,7 +108,7 @@
 
   async function startMusic() {
     if (audioEl) {
-      audioEl.volume = 0.68;
+      audioEl.volume = 0.65;
       try {
         await audioEl.play();
         usingWebAudioFallback = false;
